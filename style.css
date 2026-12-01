@@ -1,0 +1,32 @@
+
+h1 {
+    display: flex;
+    justify-content: center;
+    color: blue;
+    font-size: 50px;
+    text-shadow: 3px 3px rgba(218, 67, 67, 0.836);
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+
+h2 {
+    display: flex;
+    justify-content: center;
+    color: red;
+    text-shadow: 1px 1px blue;
+    
+}
+.top-content{
+    border-style: dotted;
+    border-width: thick;
+    
+}
+
+.menu ul{
+    display: flex;
+    justify-content: space-evenly;
+    font-size: 20px;
+}
+
+.menu ul > li {
+    list-style: none;
+}
