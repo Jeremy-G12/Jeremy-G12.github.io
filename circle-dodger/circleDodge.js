@@ -1,7 +1,7 @@
 let startPoint = 40000
-let rectX = 200;
+let rectX = 750;
 let rectY = 200;
-let circleX = 250;
+let circleX = 750;
 let circleY = 500;
 let dodgers = [];
 let restartBtn;
