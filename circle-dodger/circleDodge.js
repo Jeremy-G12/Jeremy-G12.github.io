@@ -1,14 +1,15 @@
-startPoint = 20000
+let startPoint = 40000
 let rectX = 200;
 let rectY = 200;
 let circleX = 250;
 let circleY = 500;
 let dodgers = [];
-
+let restartBtn;
 let running = true;
+
 function setup() {
-  createCanvas(600, 600);
-  for (let i = 0; i < 1000; i++) {
+  createCanvas(1500, 600);
+  for (let i = 0; i < 10000; i++) {
     dodgers.push({
       x: random() * width,
       y: -(random() * startPoint),
@@ -22,10 +23,10 @@ function draw() {
   if (running){
   circleX = circleX + Math.random() * (10 - -10) - 10;
   if (circleX < 1) {
-    circleX = 300;
+    circleX = 1;
   }
-  if (circleX > 600) {
-    circleX = 300;
+  if (circleX > 1500) {
+    circleX = 1500;
   }
 
   for (let dodger of dodgers) {
@@ -75,8 +76,8 @@ function draw() {
     rectY = rectY + 10;
   }
 
-  if (rectX > 580) {
-    rectX = 580;
+  if (rectX > 1500) {
+    rectX = 1500;
   }
   if (rectY > 590) {
     rectY = 590;
@@ -97,10 +98,24 @@ function draw() {
   for (let dodger of dodgers) {
     circle(dodger.x, dodger.y, dodger.r * 2);
   }
-  } else {
-    background("BLACK")
+} else {
+    background("BLACK");
     textSize(100);
-    fill("red")
-    text("GAME OVER💀", 100, 100, 100);
-     }
+    fill("red");
+    textAlign(CENTER, CENTER);
+    text("GAME OVER💀", width / 2, height / 2 - 60);
+
+    if (!restartBtn) {
+      restartBtn = createButton("Restart");
+      restartBtn.size(200, 100);
+      restartBtn.position(width / 2 - 100, height / 2 + 300);
+      restartBtn.mousePressed(() => location.reload());
+    }
   }
+}
+function keyPressed() {
+  if ([LEFT_ARROW, RIGHT_ARROW, UP_ARROW, DOWN_ARROW].includes(keyCode)) {
+    return false;
+  }
+}
+ //the code from line 107 down is partially written with AI and not fully understood by me.
